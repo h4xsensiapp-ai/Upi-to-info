@@ -8,13 +8,14 @@
     account JSON, private key, database password or Admin SDK credential here.
 */
 
-export const firebaseConfig = {
-    apiKey: "YOUR_FIREBASE_WEB_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-    appId: "YOUR_FIREBASE_APP_ID"
+const firebaseConfig = {
+  apiKey: "AIzaSyCPEHxqTNOeFj7f4L9nNhXVqX1G_bQb2-M",
+  authDomain: "api-14645.firebaseapp.com",
+  projectId: "api-14645",
+  storageBucket: "api-14645.firebasestorage.app",
+  messagingSenderId: "399519506774",
+  appId: "1:399519506774:web:368cb4f05704a9096f36f7",
+  measurementId: "G-6GGNNX3HN4"
 };
 
 /*
