@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1a">
+    <title>H4X DEEP | UPI INFO API</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="#overview" onclick="showPage('overview')">
+                <span class="brand-mark">H</span>
+                <span>
+                    <strong>H4X DEEP</strong>
+                    <small>UPI INFO API</small>
+                </span>
+            </a>
+
+            <nav class="navigation">
+                <button class="nav-link active" data-page="overview" onclick="showPage('overview')">Overview</button>
+                <button class="nav-link" data-page="keys" onclick="showPage('keys')">API Keys</button>
+                <button class="nav-link" data-page="playground" onclick="showPage('playground')">Playground</button>
+                <button class="nav-link" data-page="docs" onclick="showPage('docs')">Documentation</button>
+                <button class="nav-link" data-page="logs" onclick="showPage('logs')">Request Logs</button>
+                <button class="nav-link" data-page="account" onclick="showPage('account')">Account</button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <span class="status-dot"></span>
+                Firebase backend
+                <small>Owner @h4xdeep</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <button class="menu-button" onclick="toggleSidebar()" aria-label="Toggle menu">☰</button>
+                <div>
+                    <p class="eyebrow">DEVELOPER CONSOLE</p>
+                    <h1 id="page-title">Overview</h1>
+                </div>
+                <div class="top-actions">
+                    <span id="auth-status" class="status-pill">Not connected</span>
+                    <button class="button button-outline button-small" id="signout-button" onclick="signOutUser()" hidden>Sign out</button>
+                </div>
+            </header>
+
+            <section class="page active" id="page-overview">
+                <div class="welcome-panel">
+                    <div>
+                        <p class="eyebrow">H4X DEEP DEVELOPER PLATFORM</p>
+                        <h2>Build. Connect. Test.</h2>
+                        <p>Manage API keys, test the sandbox endpoint and review your request activity.</p>
+                    </div>
+                    <div class="welcome-badge">API<br><strong>CONSOLE</strong></div>
+                </div>
+
+                <div class="notice">
+                    <strong>Privacy and safety:</strong> This project is a sandbox API. It does not reveal real UPI account-holder names,
+                    phone numbers, bank details or private identity information.
+                </div>
+
+                <div class="stat-grid">
+                    <article class="stat-card">
+                        <span>API keys</span>
+                        <strong id="stat-keys">—</strong>
+                        <small>Your account keys</small>
+                    </article>
+                    <article class="stat-card">
+                        <span>Requests today</span>
+                        <strong id="stat-today">—</strong>
+                        <small>Recorded by backend</small>
+                    </article>
+                    <article class="stat-card">
+                        <span>Total requests</span>
+                        <strong id="stat-total">—</strong>
+                        <small>All-time usage</small>
+                    </article>
+                </div>
+
+                <div class="content-grid">
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">GET STARTED</p>
+                                <h3>Connect your account</h3>
+                            </div>
+                        </div>
+                        <p class="muted">Sign in with Firebase Authentication to create an API key and use your private dashboard.</p>
+                        <div class="auth-form">
+                            <label for="email">Email address</label>
+                            <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+                            <label for="password">Password</label>
+                            <input id="password" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+                            <div class="button-row">
+                                <button class="button button-primary" onclick="signInUser()">Sign in</button>
+                                <button class="button button-outline" onclick="createAccount()">Create account</button>
+                            </div>
+                            <p class="form-message" id="auth-message"></p>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <p class="eyebrow">QUICK LINKS</p>
+                        <h3>Dashboard tools</h3>
+                        <div class="quick-list">
+                            <button onclick="showPage('keys')"><span>01</span><b>Create an API key</b><i>→</i></button>
+                            <button onclick="showPage('playground')"><span>02</span><b>Test sandbox API</b><i>→</i></button>
+                            <button onclick="showPage('docs')"><span>03</span><b>Read API documentation</b><i>→</i></button>
+                            <button onclick="showPage('logs')"><span>04</span><b>Review request logs</b><i>→</i></button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="page" id="page-keys">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ACCESS MANAGEMENT</p>
+                        <h2>Your API keys</h2>
+                        <p class="muted">Keys are generated and hashed on the trusted backend. Copy a key when it is first created.</p>
+                    </div>
+                    <button class="button button-primary" onclick="createApiKey()">＋ Create API key</button>
+                </div>
+                <div class="panel">
+                    <div id="new-key-box" class="new-key-box" hidden>
+                        <strong>Copy your new API key now</strong>
+                        <p>This secret is shown only once. Store it safely.</p>
+                        <div class="copy-line">
+                            <code id="new-key-value"></code>
+                            <button class="button button-outline button-small" onclick="copyNewKey()">Copy</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Label</th><th>Status</th><th>Created</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="keys-table">
+                                <tr><td colspan="4" class="empty-cell">Sign in to load your keys.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="page-playground">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">SANDBOX TESTER</p>
+                        <h2>API playground</h2>
+                        <p class="muted">Try a sample UPI ID. Only fictional demo records are returned.</p>
+                    </div>
+                </div>
+                <div class="content-grid">
+                    <article class="panel">
+                        <label for="playground-key">API key</label>
+                        <input id="playground-key" type="password" placeholder="Paste your API key">
+                        <label for="upi-id">UPI ID</label>
+                        <input id="upi-id" type="text" placeholder="demo@upi">
+                        <button class="button button-primary full-width" onclick="runPlayground()">Send test request</button>
+                        <p class="form-message" id="playground-message"></p>
+                    </article>
+                    <article class="panel">
+                        <p class="eyebrow">RESPONSE</p>
+                        <h3>JSON output</h3>
+                        <pre class="code-output" id="playground-output">{
+  "message": "Your API response will appear here."
+}</pre>
+                    </article>
+                </div>
+            </section>
+
+            <section class="page" id="page-docs">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DEVELOPER GUIDE</p>
+                        <h2>API documentation</h2>
+                        <p class="muted">The endpoint is intended for sandbox testing and format validation.</p>
+                    </div>
+                </div>
+                <article class="panel docs-panel">
+                    <h3>Endpoint</h3>
+                    <pre><code>POST YOUR_DEPLOYED_FUNCTION_URL</code></pre>
+                    <h3>Headers</h3>
+                    <pre><code>Content-Type: application/json
+X-API-Key: YOUR_API_KEY</code></pre>
+                    <h3>Request body</h3>
+                    <pre><code>{
+    "upiId": "demo@upi"
+}</code></pre>
+                    <h3>JavaScript example</h3>
+                    <pre><code>const response = await fetch("YOUR_DEPLOYED_FUNCTION_URL", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        "X-API-Key": "YOUR_API_KEY"
+    },
+    body: JSON.stringify({
+        upiId: "demo@upi"
+    })
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                    <div class="notice">Do not place service-account credentials or private server secrets in this website's JavaScript files.</div>
+                </article>
+            </section>
+
+            <section class="page" id="page-logs">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ACTIVITY</p>
+                        <h2>Request logs</h2>
+                        <p class="muted">Recent requests associated with your signed-in account.</p>
+                    </div>
+                    <button class="button button-outline" onclick="loadDashboardData()">Refresh</button>
+                </div>
+                <div class="panel">
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Time</th><th>UPI ID</th><th>Status</th><th>Message</th></tr></thead>
+                            <tbody id="logs-table">
+                                <tr><td colspan="4" class="empty-cell">Sign in to load request logs.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="page-account">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ACCOUNT</p>
+                        <h2>Account settings</h2>
+                    </div>
+                </div>
+                <article class="panel">
+                    <div class="account-row"><span>Signed-in email</span><strong id="account-email">Not signed in</strong></div>
+                    <div class="account-row"><span>Firebase project</span><strong id="project-name">Not configured</strong></div>
+                    <div class="account-row"><span>API endpoint</span><strong id="endpoint-state">Not configured</strong></div>
+                    <p class="muted small-text">To connect this project, add your Firebase web app configuration in <code>assets/firebase-config.js</code>, then deploy the backend functions using the included setup guide.</p>
+                </article>
+            </section>
+
+            <footer class="footer">© 2026 H4X DEEP · Channel @h4xsensi</footer>
+        </main>
+    </div>
+
+    <script type="module" src="assets/app.js"></script>
+</body>
+</html>
